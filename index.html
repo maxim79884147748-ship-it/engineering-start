@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Инженерный старт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <img src="assets/logo.png" alt="Логотип Инженерный старт" class="brand-logo" />
+      </div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-btn active" data-view="learning">Обучение</button>
+        <button class="nav-btn" data-view="journal">Журнал электроповод</button>
+        <button class="nav-btn" data-view="videos">Видео</button>
+        <button class="nav-btn" data-view="profile">Профиль</button>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Открыть меню">☰</button>
+    </header>
+
+    <main class="site-main">
+      <section id="learning" class="view active-view">
+        <div class="hero">
+          <div>
+            <span class="hero-eyebrow">Единая образовательная платформа по радиоэлектронике</span>
+            <h1>Учись от закона Ома до проектирования сложных электронных систем.</h1>
+            <p>Изучай теорию, закрепляй знания практикой и отслеживай личный прогресс по каждому учебному блоку.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="jumpToModules">Перейти к модулям</button>
+              <button class="secondary-btn" id="openProfileFromHero">Открыть профиль</button>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <h3>Что внутри</h3>
+            <ul>
+              <li>12 учебных модулей по электронике</li>
+              <li>Теория + практика с подсказками</li>
+              <li>Автоматическое сохранение прогресса</li>
+              <li>Связь материалов с журналом и видео</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="overview-grid">
+          <article class="metric-card">
+            <span class="metric-label">Учебных модулей</span>
+            <strong class="metric-value" id="moduleCount">12</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Практических задач</span>
+            <strong class="metric-value" id="taskCount">24</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Статей журнала</span>
+            <strong class="metric-value" id="articleCount">6</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Видео в подборке</span>
+            <strong class="metric-value" id="videoCount">8</strong>
+          </article>
+        </div>
+
+        <div class="search-bar-wrap">
+          <input type="search" id="moduleSearch" class="search-input" placeholder="Найти тему: например, транзисторы, RC-цепи, микроконтроллеры" />
+        </div>
+
+        <div class="learning-layout" id="modulesStart">
+          <aside class="topic-filter-panel">
+            <h3>Категории</h3>
+            <div class="filter-list" id="categoryFilters"></div>
+          </aside>
+          <section class="module-section">
+            <div class="section-head">
+              <div>
+                <span class="section-label">Учебная траектория</span>
+                <h2>Блоки обучения</h2>
+              </div>
+              <div class="progress-chip" id="overallProgressChip">Общий прогресс: 0%</div>
+            </div>
+            <div id="moduleGrid" class="module-grid"></div>
+          </section>
+        </div>
+
+        <section class="detail-section" id="moduleDetailSection" hidden>
+          <button class="back-link" id="closeModuleDetail">← Назад к списку модулей</button>
+          <div id="moduleDetail"></div>
+        </section>
+      </section>
+
+      <section id="journal" class="view">
+        <div class="section-head large-top-space">
+          <div>
+            <span class="section-label">Научно-популярный формат</span>
+            <h2>Журнал «Электроповод»</h2>
+            <p class="section-subtitle">Статьи о разработках, технологиях и людях, которые двигают радиоэлектронную отрасль вперёд.</p>
+          </div>
+        </div>
+        <div class="article-grid" id="articleGrid"></div>
+      </section>
+
+      <section id="videos" class="view">
+        <div class="section-head large-top-space">
+          <div>
+            <span class="section-label">Вдохновение и развитие кругозора</span>
+            <h2>Видео</h2>
+            <p class="section-subtitle">Лекции, выступления и ролики от учёных, блогеров и музыкантов, которые связаны с наукой и инженерией.</p>
+          </div>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </section>
+
+      <section id="profile" class="view">
+        <div class="section-head large-top-space">
+          <div>
+            <span class="section-label">Личный кабинет</span>
+            <h2>Профиль</h2>
+            <p class="section-subtitle">Следи за тем, какие блоки ты уже начал, сколько материалов завершил и какие видео посмотрел.</p>
+          </div>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-summary-card">
+            <h3>Твой прогресс</h3>
+            <div class="profile-stats" id="profileStats"></div>
+          </article>
+          <article class="profile-summary-card">
+            <h3>Начатые блоки</h3>
+            <div id="startedModules"></div>
+          </article>
+          <article class="profile-summary-card">
+            <h3>Просмотренные видео</h3>
+            <div id="watchedVideos"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="contentModal" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
